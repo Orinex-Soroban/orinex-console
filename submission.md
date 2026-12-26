@@ -32,28 +32,39 @@ The repo application flow in the Drips Wave app has these steps:
    - Fork justification (required only if a selected repo is a fork, 1–5,000 characters)
    - Supporting links (optional, up to 10 URLs)
 
-## Recommended repo selection
+## Repo selection
 
-Select **`Orinex-Soroban/orinex-core` and `Orinex-Soroban/orinex-console`**
-together. They are the contracts and the web UI for one product, and the app
-advises applying related repos together.
+Select all **four** related repositories together: `orinex-core`,
+`orinex-client`, `orinex-console`, and `orinex-relay`. The app advises applying
+related repos (backend, frontend, contracts for the same product) together.
+Orinex is one escrow stack.
 
 | Repo | Public | Fork | License | Open issues | Select? |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `orinex-console` | Yes | No | MIT | 18 (10 `good first issue`) | Yes |
 | `orinex-core` | Yes | No | MIT | 12 (3 `good first issue`) | Yes |
-| `orinex-client` | Yes | No | MIT | 0 | No — no open issues |
-| `orinex-relay` | Yes | No | None | 0 | No — no open issues, no license file |
+| `orinex-client` | Yes | No | MIT | Add issues before applying | Yes |
+| `orinex-relay` | Yes | No | Add license before applying | Add issues before applying | Yes |
 
-If you select only `orinex-console`, skip the "Repo relationship" answer. It is
-only shown for multiple repos. The fork questions are not shown for these
-repos because none of them is a fork.
+Before you submit:
+
+- [ ] Add an open-source license file to `orinex-relay`. It has no license file today.
+- [ ] Open scoped issues in `orinex-client` and `orinex-relay`, with clear
+      "done when" criteria and labels.
+- [ ] Update the "Planned issues" answer below with the real issue numbers and
+      counts for `orinex-client` and `orinex-relay`.
+
+Because you select more than one repo, the **Repo relationship** question is
+required. The fork questions are not shown because none of the four repos is a
+fork.
 
 ## Requirements checklist
 
-- [x] Public, active GitHub repositories under the `Orinex-Soroban` organization.
-- [x] Open source license (`orinex-core`, `orinex-console`, `orinex-client`: MIT).
-- [x] Scoped open issues ready for the Wave: 18 in `orinex-console`, 12 in `orinex-core`.
+- [x] Public, active GitHub repositories under the `Orinex-Soroban` organization (all four).
+- [x] Open source license for `orinex-core`, `orinex-console`, and `orinex-client` (MIT).
+- [ ] Add an open-source license file to `orinex-relay` (it has none today).
+- [x] Scoped open issues ready for `orinex-console` (18) and `orinex-core` (12).
+- [ ] Open scoped issues in `orinex-client` and `orinex-relay` before applying.
 - [x] Live demo of the console: <https://orinex-console.vercel.app> (checked: HTTP 200).
 - [x] Testnet contract deployed: `CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV`.
 - [ ] Install the Drips Wave GitHub App on the `Orinex-Soroban` organization.
@@ -83,10 +94,11 @@ each issue's complexity. Complexity set on GitHub defaults to Trivial.
 3. Go to **Maintainers → Orgs and Repos** and install the Drips Wave GitHub
    App on `Orinex-Soroban`. Give it access to the public repositories you plan
    to apply.
-4. Sync the repos, then apply `orinex-core` and `orinex-console` to the
-   **Stellar Wave** program.
+4. Sync the repos, then apply `orinex-core`, `orinex-client`, `orinex-console`,
+   and `orinex-relay` to the **Stellar Wave** program.
 5. Paste the answers below into the application form, add the supporting
-   links, and submit.
+   links, and submit. Make sure the license and issues for `orinex-client` and
+   `orinex-relay` are in place first.
 6. Wait for the email or in-app approval notice. Status also shows on the
    **Orgs and Repos** dashboard.
 
@@ -111,8 +123,12 @@ may lead to rejection, so do not guess.
 
 ### 2. Planned issues (required, max 5,000 characters)
 
+The `orinex-client` and `orinex-relay` parts are drafts. Replace the bracketed
+placeholders with the real issue numbers and counts after you open those
+issues, then check the character count again (limit 5,000).
+
 ```text
-Orinex is an escrow platform for Stellar. We will post scoped issues across two repos: orinex-console (the web console) and orinex-core (the Soroban escrow contracts). Both repos are public and MIT licensed. We have 30 open issues ready, 13 marked "good first issue", each with clear "done when" criteria in the description.
+Orinex is an escrow platform for Stellar. We will post scoped issues across four related repos: orinex-core (Soroban escrow contracts), orinex-client (typed TypeScript client), orinex-console (web console), and orinex-relay (off-chain event indexer). All four repos are public and open source. We have 30 open issues ready in orinex-core and orinex-console (13 marked "good first issue"), plus new issues in orinex-client and orinex-relay for this Wave. Each issue has clear "done when" criteria in the description.
 
 orinex-console (18 open issues): React + TypeScript + Vite web console
 - Wallet flows: show full Freighter error states in connect and action flows (#1); guard against network or account changes after connect (#2); show the connected wallet's role in a loaded deal (#9).
@@ -128,6 +144,12 @@ orinex-core (12 open issues): Rust + Wasm Soroban escrow contracts
 - Deployment and scripts: verify that the on-chain wasm hash matches the local artifact (#7); smoke-test dispute and expiry flows against testnet (#8).
 - CI and docs: cache the stellar-cli download in the wasm job (#9); add issue and PR templates (#10); publish the GitBook site and link it from the README (#11); add a mainnet readiness checklist (#12).
 
+orinex-client ([N] open issues): typed TypeScript client and contract bindings
+- [Draft: replace with the real issue numbers and titles after you open them.] Planned work includes tests for the typed client, clearer error mapping for RPC and simulation failures, regenerating and checking contract bindings, network config validation, usage examples, and API documentation.
+
+orinex-relay ([N] open issues): off-chain Soroban RPC event poller and indexer
+- [Draft: replace with the real issue numbers and titles after you open them.] Planned work includes event polling and backfill, retry and error handling, storage for indexed deal history, tests for the indexer, run and deployment docs, and a query API for the console history view.
+
 Work types include bug fixes, new features, tests, CI and scripts, security, accessibility, documentation, and repo templates.
 ```
 
@@ -137,18 +159,18 @@ Question: "You selected multiple repos. Please describe how they are related to
 each other."
 
 ```text
-All selected repos belong to one product: Orinex, an escrow application for Stellar built on Soroban. orinex-core contains the Rust Soroban escrow contracts (the primary contract deployed on testnet at CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV), plus tests, Wasm build scripts, and network deployment manifests. orinex-console is the public web interface for the same contract: it reads protocol config, deal count, and deals from Soroban RPC and sends wallet-signed actions (create, fund, release, refund, raise dispute, resolve dispute, refund expired) through the typed TypeScript client @orinex-soroban/client from the sibling orinex-client repo. Contract changes in orinex-core drive the ABI and features used by the console, so contract fixes and console features ship together. Contributors can work on either side of the same escrow flow: Rust contract tests and deployment checks in orinex-core, or wallet, transaction, accessibility, security, testing, and docs issues in orinex-console.
+All four selected repos are parts of one product: Orinex, an escrow application for Stellar built on Soroban. orinex-core holds the Rust Soroban escrow contracts (the primary contract is deployed on testnet at CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV), plus tests, Wasm build scripts, and network deployment manifests. orinex-client is the typed TypeScript client @orinex-soroban/client with generated contract bindings and network configs; the console and other integrators use it to read and write the contract. orinex-console is the public web interface: it reads protocol config, deal count, and deals from Soroban RPC and sends wallet-signed actions (create, fund, release, refund, raise dispute, resolve dispute, refund expired) through orinex-client. orinex-relay is the optional off-chain worker: it polls Soroban RPC events and indexes deal history for the console history view when PUBLIC_RELAY_URL is set. Contract changes in orinex-core drive the bindings in orinex-client, which the console uses, and the relay indexes events from the same contract. All four ship together as one escrow stack, so contributors can work from contract tests and deployment checks to client bindings, console features, and indexer work.
 ```
 
 ### 4. Upstream relationship (only for forks)
 
-Not shown for this application. None of the selected repos is a fork. If it
+Not shown for this application. None of the four repos is a fork. If it
 appears, the repo selection includes a fork; remove the fork from the selection
 or answer with the fork's upstream repo and its relationship.
 
 ### 5. Fork justification (only for forks)
 
-Not shown for this application. None of the selected repos is a fork.
+Not shown for this application. None of the four repos is a fork.
 
 ### 6. Supporting links (up to 10)
 
@@ -210,9 +232,15 @@ These are suggestions based on each issue's scope. Set them in
 | #11 | Publish the GitBook site and link it from the README | Medium |
 | #12 | Add a mainnet readiness checklist | Medium |
 
+For `orinex-client` and `orinex-relay`, set the complexity after you open the
+issues: Trivial for docs and templates, Medium for tests and standard features,
+High for new integrations or refactors.
+
 ## Notes before you submit
 
-- The form requires you to confirm that all information is accurate.
+- The form requires you to confirm that all information is accurate. Check that
+  `orinex-relay` has a license file and that `orinex-client` and `orinex-relay`
+  have open issues, and that the "Planned issues" answer matches those issues.
 - The terms prohibit low-quality, untested, or not-understood LLM-generated
   contributions. The console was built with an AI coding assistant under the
   owner's direction, so be ready to review and explain the code yourself.

@@ -1,8 +1,5 @@
 <div align="center">
 
-<!-- Banner / logo slot: add the image at docs/assets/banner.png and uncomment. -->
-<!-- <img src="docs/assets/banner.png" alt="Orinex Console" width="100%" /> -->
-
 # orinex-console
 
 **Web console for inspecting Orinex Soroban escrow deals and sending signed contract actions.**
@@ -138,20 +135,24 @@ Other commands:
 ```text
 orinex-console/
 ├── .github/workflows/ci.yml      # typecheck and build on push and PR
-├── index.html                    # Vite HTML entry and base styles
+├── index.html                    # Vite HTML entry: fonts, meta, favicon
 ├── vite.config.ts                # React plugin and PUBLIC_ env prefix
 ├── src/
 │   ├── main.tsx                  # startup env validation and root render
-│   ├── App.tsx                   # app shell: wallet, state, actions
+│   ├── App.tsx                   # shell: header, snapshot, workspace, footer
+│   ├── styles.css                # paper theme, motion, responsive layout
 │   ├── lib/
 │   │   ├── env.ts                # public env validation, no fallbacks
 │   │   ├── client.ts             # typed Orinex client and action wrappers
+│   │   ├── format.ts             # address, role, fee, and date formatting
 │   │   └── wallet.ts             # Freighter connect, network check, signing
 │   ├── hooks/useContractData.ts  # contract and deal read state
 │   └── components/
 │       ├── WalletConnect.tsx     # connect, restore, disconnect UI
-│       ├── ContractStatus.tsx    # config summary and deal inspector
-│       └── ActionForm.tsx        # create deal and deal action flows
+│       ├── ContractStatus.tsx    # protocol parameters and deal inspector
+│       ├── ActionForm.tsx        # create deal and deal action flows
+│       ├── CopyButton.tsx        # copy button with tooltip and live status
+│       └── icons.tsx             # shared icons and brand mark
 ├── scripts/
 │   ├── create-issues.sh          # bulk gh issue backlog for Wave contributors
 │   ├── set-metadata.sh           # repo topics and branch protection guide

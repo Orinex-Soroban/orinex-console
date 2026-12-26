@@ -2,7 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./App";
+import { AlertIcon, BrandMark } from "./components/icons";
 import { EnvError, loadEnv, type AppEnv } from "./lib/env";
+import "./styles.css";
 
 const container = document.getElementById("root");
 
@@ -25,20 +27,33 @@ try {
 
 function ConfigProblem({ error }: { readonly error: EnvError }) {
   return (
-    <main className="card" role="alert">
-      <h1>Configuration error</h1>
-      <p className="subtitle" style={{ marginTop: 8 }}>
-        The console cannot start because its public environment is incomplete
-        or invalid. Copy <code>.env.example</code> to <code>.env</code>, set the
-        values, and restart the dev server or rebuild the app.
-      </p>
-      <ul style={{ marginTop: 14, paddingLeft: 20 }}>
-        {error.problems.map((problem) => (
-          <li key={problem} className="mono" style={{ marginBottom: 6 }}>
-            {problem}
-          </li>
-        ))}
-      </ul>
+    <main className="config-screen">
+      <section className="config-card" role="alert">
+        <div className="brand">
+          <BrandMark className="brand-mark" />
+          <span className="brand-name">orinex</span>
+          <span className="brand-sub">console</span>
+        </div>
+        <div className="config-icon">
+          <AlertIcon width={18} height={18} />
+        </div>
+        <h1>Configuration needs attention.</h1>
+        <p>
+          The console cannot start because its public environment is incomplete
+          or invalid.
+        </p>
+        <div className="config-code">
+          {error.problems.map((problem) => (
+            <div key={problem}>{problem}</div>
+          ))}
+        </div>
+        <p className="config-hint">
+          Locally, copy <code>.env.example</code> to <code>.env.local</code>, set
+          the values, and restart the dev server. On Vercel, set the{" "}
+          <code>PUBLIC_*</code> variables with visibility <code>config</code>{" "}
+          (not secret), then redeploy.
+        </p>
+      </section>
     </main>
   );
 }

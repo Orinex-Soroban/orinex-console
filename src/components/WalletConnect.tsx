@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
+import { CopyButton } from "./CopyButton";
+import { AlertIcon, WalletIcon } from "./icons";
 import type { AppEnv } from "../lib/env";
+import { shortenMiddle } from "../lib/format";
 import { connectWallet, restoreWallet } from "../lib/wallet";
 
 export interface WalletConnectProps {
@@ -12,13 +15,6 @@ export interface WalletConnectProps {
 }
 
 type Mode = "idle" | "restoring" | "connecting";
-
-function shortenAddress(address: string): string {
-  if (address.length <= 12) {
-    return address;
-  }
-  return `${address.slice(0, 4)}…${address.slice(-4)}`;
-}
 
 /**
  * Wallet connection control.
@@ -105,31 +101,52 @@ export function WalletConnect({
   const busy = mode !== "idle";
 
   return (
-    <div>
+    <div className="wallet-connect">
       {address === null ? (
-        <div className="row">
-          <button type="button" onClick={() => void handleConnect()} disabled={busy}>
-            {mode === "connecting"
-              ? "Connecting…"
-              : mode === "restoring"
-                ? "Checking wallet…"
-                : "Connect Freighter"}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="btn btn-primary btn-sm"
+          onClick={() => void handleConnect()}
+          disabled={busy}
+        >
+          {mode === "connecting" ? (
+            <>
+              <span className="spinner" aria-hidden="true" />
+              Connecting…
+            </>
+          ) : mode === "restoring" ? (
+            <>
+              <span className="spinner" aria-hidden="true" />
+              Checking wallet…
+            </>
+          ) : (
+            <>
+              <WalletIcon />
+              Connect Freighter
+            </>
+          )}
+        </button>
       ) : (
-        <div className="row">
-          <span className="badge ok">Connected</span>
-          <span className="mono" title={address}>
-            {shortenAddress(address)}
+        <div className="wallet-chip">
+          <span className="wallet-status" aria-hidden="true" />
+          <span className="sr-only">Connected wallet:</span>
+          <span className="wallet-address mono" title={address}>
+            {shortenMiddle(address, 4, 4)}
           </span>
-          <button type="button" className="secondary" onClick={handleDisconnect}>
+          <CopyButton text={address} label="Copy wallet address" />
+          <button
+            type="button"
+            className="wallet-disconnect"
+            onClick={handleDisconnect}
+          >
             Disconnect
           </button>
         </div>
       )}
       {error !== null && (
-        <p className="notice error" role="alert">
-          {error}
+        <p className="header-alert" role="alert">
+          <AlertIcon />
+          <span>{error}</span>
         </p>
       )}
     </div>

@@ -1,8 +1,9 @@
 # Drips Wave submission — Orinex
 
-Checked on **2026-12-26** against the official Drips docs and the current
-Drips Wave app source. Ready-to-paste answers for the repository application
-form are in [Application form answers](#application-form-answers).
+Checked on **2026-12-28** against the official Drips docs, the current
+Drips Wave app source, and the four `Orinex-Soroban` GitHub repositories.
+Ready-to-paste answers for the repository application form are in
+[Application form answers](#application-form-answers).
 
 ## Sources checked
 
@@ -13,6 +14,9 @@ form are in [Application form answers](#application-form-answers).
 - [Wave 6 changelog](https://www.drips.network/blog/posts/wave-6-changelog)
 - Drips Wave app application form source:
   [`apply-to-wave-program/[waveProgramId]/form/+page.svelte`](https://github.com/drips-network/app/blob/main/src/routes/(pages)/wave/(flows)/maintainer-onboarding/apply-to-wave-program/%5BwaveProgramId%5D/form/+page.svelte)
+- GitHub repo data for all four repos (license, fork status, description,
+  open issues, labels, and issue acceptance criteria), checked with `gh` on
+  2026-12-28.
 
 ## What the form asks
 
@@ -43,16 +47,19 @@ Orinex is one escrow stack.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `orinex-console` | Yes | No | MIT | 18 (10 `good first issue`) | Yes |
 | `orinex-core` | Yes | No | MIT | 12 (3 `good first issue`) | Yes |
-| `orinex-client` | Yes | No | MIT | Add issues before applying | Yes |
-| `orinex-relay` | Yes | No | Add license before applying | Add issues before applying | Yes |
+| `orinex-client` | Yes | No | MIT | 15 (2 `good first issue`) | Yes |
+| `orinex-relay` | Yes | No | MIT | 15 (1 `good first issue`) | Yes |
+
+Total: 60 open issues across the four repos, 16 marked `good first issue`.
+All 60 issues have acceptance criteria in the description.
 
 Before you submit:
 
-- [ ] Add an open-source license file to `orinex-relay`. It has no license file today.
-- [ ] Open scoped issues in `orinex-client` and `orinex-relay`, with clear
-      "done when" criteria and labels.
-- [ ] Update the "Planned issues" answer below with the real issue numbers and
-      counts for `orinex-client` and `orinex-relay`.
+- [x] `orinex-relay` has a MIT license file.
+- [x] Scoped issues are open in `orinex-client` (15) and `orinex-relay` (15),
+      with acceptance criteria and labels.
+- [x] The "Planned issues" answer below lists the real issue numbers and
+      counts for all four repos.
 
 Because you select more than one repo, the **Repo relationship** question is
 required. The fork questions are not shown because none of the four repos is a
@@ -60,11 +67,9 @@ fork.
 
 ## Requirements checklist
 
-- [x] Public, active GitHub repositories under the `Orinex-Soroban` organization (all four).
-- [x] Open source license for `orinex-core`, `orinex-console`, and `orinex-client` (MIT).
-- [ ] Add an open-source license file to `orinex-relay` (it has none today).
-- [x] Scoped open issues ready for `orinex-console` (18) and `orinex-core` (12).
-- [ ] Open scoped issues in `orinex-client` and `orinex-relay` before applying.
+- [x] Public, active GitHub repositories under the `Orinex-Soroban` organization (all four, none is a fork).
+- [x] Open source license for all four repos: `orinex-core`, `orinex-client`, `orinex-console`, and `orinex-relay` (MIT).
+- [x] Scoped open issues ready for `orinex-console` (18), `orinex-core` (12), `orinex-client` (15), and `orinex-relay` (15).
 - [x] Live demo of the console: <https://orinex-console.vercel.app> (checked: HTTP 200).
 - [x] Testnet contract deployed: `CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV`.
 - [ ] Install the Drips Wave GitHub App on the `Orinex-Soroban` organization.
@@ -97,8 +102,7 @@ each issue's complexity. Complexity set on GitHub defaults to Trivial.
 4. Sync the repos, then apply `orinex-core`, `orinex-client`, `orinex-console`,
    and `orinex-relay` to the **Stellar Wave** program.
 5. Paste the answers below into the application form, add the supporting
-   links, and submit. Make sure the license and issues for `orinex-client` and
-   `orinex-relay` are in place first.
+   links, and submit. The licenses and issues for all four repos are in place.
 6. Wait for the email or in-app approval notice. Status also shows on the
    **Orgs and Repos** dashboard.
 
@@ -123,12 +127,11 @@ may lead to rejection, so do not guess.
 
 ### 2. Planned issues (required, max 5,000 characters)
 
-The `orinex-client` and `orinex-relay` parts are drafts. Replace the bracketed
-placeholders with the real issue numbers and counts after you open those
-issues, then check the character count again (limit 5,000).
+This answer is 4,769 characters. Check the character count again if you edit it
+(limit 5,000).
 
 ```text
-Orinex is an escrow platform for Stellar. We will post scoped issues across four related repos: orinex-core (Soroban escrow contracts), orinex-client (typed TypeScript client), orinex-console (web console), and orinex-relay (off-chain event indexer). All four repos are public and open source. We have 30 open issues ready in orinex-core and orinex-console (13 marked "good first issue"), plus new issues in orinex-client and orinex-relay for this Wave. Each issue has clear "done when" criteria in the description.
+Orinex is an escrow platform for Stellar. We will post scoped issues across four related repos: orinex-core (Soroban escrow contracts), orinex-client (typed TypeScript client), orinex-console (web console), and orinex-relay (off-chain event indexer). All four repos are public and open source. We have 60 open issues ready across the four repos (16 marked "good first issue"). Each issue has clear acceptance criteria in the description.
 
 orinex-console (18 open issues): React + TypeScript + Vite web console
 - Wallet flows: show full Freighter error states in connect and action flows (#1); guard against network or account changes after connect (#2); show the connected wallet's role in a loaded deal (#9).
@@ -144,11 +147,17 @@ orinex-core (12 open issues): Rust + Wasm Soroban escrow contracts
 - Deployment and scripts: verify that the on-chain wasm hash matches the local artifact (#7); smoke-test dispute and expiry flows against testnet (#8).
 - CI and docs: cache the stellar-cli download in the wasm job (#9); add issue and PR templates (#10); publish the GitBook site and link it from the README (#11); add a mainnet readiness checklist (#12).
 
-orinex-client ([N] open issues): typed TypeScript client and contract bindings
-- [Draft: replace with the real issue numbers and titles after you open them.] Planned work includes tests for the typed client, clearer error mapping for RPC and simulation failures, regenerating and checking contract bindings, network config validation, usage examples, and API documentation.
+orinex-client (15 open issues): typed TypeScript client and contract bindings
+- Bindings and networks: sync primary contract bindings with orinex-core (#1); validate network configuration manifests (#2); support additional orinex-core network deployment manifests (#10).
+- Client and errors: validate write inputs before Soroban RPC simulation (#5); add dry-run simulation methods for write calls (#6); add token amount formatting and parsing helpers (#7); classify transient Soroban RPC errors for retries (#8); add typed contract event decoding helpers for orinex-relay (#9); add a bounded deal range read helper (#11).
+- Tests and CI: add unit tests for uncovered write and error paths (#3); add test coverage reporting and thresholds (#4); add Dependabot and high-severity npm audit checks (#14); add an npm publish workflow with provenance for tagged releases (#13).
+- Documentation: add runnable Soroban RPC read and write examples (#12); generate a typed API reference with TypeDoc (#15).
 
-orinex-relay ([N] open issues): off-chain Soroban RPC event poller and indexer
-- [Draft: replace with the real issue numbers and titles after you open them.] Planned work includes event polling and backfill, retry and error handling, storage for indexed deal history, tests for the indexer, run and deployment docs, and a query API for the console history view.
+orinex-relay (15 open issues): off-chain Soroban RPC event poller and indexer
+- Cursor and retries: recover the RPC cursor after gaps, retention loss, and invalid cursors (#1); harden bounded backoff and retry for Soroban RPC getEvents (#2); classify non-retryable Soroban RPC errors and fail fast with guidance (#3); fail fast when START_LEDGER predates the Soroban RPC retention window (#4).
+- State and storage: add state schema migrations for versioned relay state (#5); deep-validate relay state records when loading relay-state.json (#6); add a single-writer lock for the state file (#7); bound processedEvents and rejectedEvents growth with safe compaction (#8); add backup and restore tooling for the relay state file (#9).
+- Tests: expand idempotency and Soroban event decoding test coverage (#10); add startup config validation tests for loadConfig (#11).
+- Operations and docs: redact secrets, RPC credentials, and URL userinfo in structured logs (#12); add an optional health and readiness endpoint with cursor lag status (#13); add a container image and stateful deployment example (#14); add lint and format checks to CI and keep branch protection docs in sync (#15).
 
 Work types include bug fixes, new features, tests, CI and scripts, security, accessibility, documentation, and repo templates.
 ```
@@ -159,7 +168,7 @@ Question: "You selected multiple repos. Please describe how they are related to
 each other."
 
 ```text
-All four selected repos are parts of one product: Orinex, an escrow application for Stellar built on Soroban. orinex-core holds the Rust Soroban escrow contracts (the primary contract is deployed on testnet at CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV), plus tests, Wasm build scripts, and network deployment manifests. orinex-client is the typed TypeScript client @orinex-soroban/client with generated contract bindings and network configs; the console and other integrators use it to read and write the contract. orinex-console is the public web interface: it reads protocol config, deal count, and deals from Soroban RPC and sends wallet-signed actions (create, fund, release, refund, raise dispute, resolve dispute, refund expired) through orinex-client. orinex-relay is the optional off-chain worker: it polls Soroban RPC events and indexes deal history for the console history view when PUBLIC_RELAY_URL is set. Contract changes in orinex-core drive the bindings in orinex-client, which the console uses, and the relay indexes events from the same contract. All four ship together as one escrow stack, so contributors can work from contract tests and deployment checks to client bindings, console features, and indexer work.
+All four selected repos are parts of one product: Orinex, an escrow application for Stellar built on Soroban. orinex-core holds the Rust Soroban escrow contracts (the primary contract is deployed on testnet at CA43UELWFPN2YF2H77XIVCWR7KMBG66VHMKOOHO2YMD4Q5ODDGDRABZV), plus tests, Wasm build scripts, and network deployment manifests. orinex-client is the typed TypeScript client @orinex-soroban/client with generated contract bindings and network configs; the console and other integrators use it to read and write the contract. orinex-console is the public web interface: it reads protocol config, deal count, and deals from Soroban RPC and sends wallet-signed actions (create, fund, release, refund, raise dispute, resolve dispute, refund expired) through orinex-client. orinex-relay is the optional off-chain worker: it polls Soroban RPC getEvents for the same contract, decodes typed events with orinex-client, resumes from a saved cursor, and indexes deal history for the console history view when PUBLIC_RELAY_URL is set. Contract changes in orinex-core drive the bindings in orinex-client, which the console uses, and the relay indexes events from the same contract. All four ship together as one escrow stack, so contributors can work from contract tests and deployment checks to client bindings, console features, and indexer work.
 ```
 
 ### 4. Upstream relationship (only for forks)
@@ -232,15 +241,52 @@ These are suggestions based on each issue's scope. Set them in
 | #11 | Publish the GitBook site and link it from the README | Medium |
 | #12 | Add a mainnet readiness checklist | Medium |
 
-For `orinex-client` and `orinex-relay`, set the complexity after you open the
-issues: Trivial for docs and templates, Medium for tests and standard features,
-High for new integrations or refactors.
+### orinex-client
+
+| Issue | Title | Suggested |
+| :--- | :--- | :--- |
+| #1 | Sync primary contract bindings with orinex-core | High |
+| #2 | Validate network configuration manifests | Medium |
+| #3 | Unit tests for uncovered write and error paths | Medium |
+| #4 | Test coverage reporting and thresholds | Medium |
+| #5 | Validate write inputs before Soroban RPC simulation | Medium |
+| #6 | Dry-run simulation methods for write calls | Medium |
+| #7 | Token amount formatting and parsing helpers | Medium |
+| #8 | Classify transient Soroban RPC errors for retries | Medium |
+| #9 | Typed contract event decoding helpers for orinex-relay | High |
+| #10 | Support additional orinex-core network deployment manifests | Medium |
+| #11 | Bounded deal range read helper | Medium |
+| #12 | Runnable Soroban RPC read and write examples | Trivial |
+| #13 | npm publish workflow with provenance for tagged releases | Medium |
+| #14 | Dependabot and high-severity npm audit checks | Trivial |
+| #15 | Typed API reference with TypeDoc | Medium |
+
+### orinex-relay
+
+| Issue | Title | Suggested |
+| :--- | :--- | :--- |
+| #1 | Recover the RPC cursor after gaps, retention loss, and invalid cursors | High |
+| #2 | Bounded backoff and retry for Soroban RPC getEvents | Medium |
+| #3 | Classify non-retryable Soroban RPC errors and fail fast with guidance | Medium |
+| #4 | Fail fast when START_LEDGER predates the retention window | Medium |
+| #5 | State schema migrations for versioned relay state | High |
+| #6 | Deep-validate relay state records when loading relay-state.json | Medium |
+| #7 | Single-writer lock for the state file | High |
+| #8 | Bound processedEvents and rejectedEvents growth with safe compaction | High |
+| #9 | Backup and restore tooling for the relay state file | Medium |
+| #10 | Expand idempotency and Soroban event decoding test coverage | Medium |
+| #11 | Startup config validation tests for loadConfig | Trivial |
+| #12 | Redact secrets, RPC credentials, and URL userinfo in structured logs | Medium |
+| #13 | Optional health and readiness endpoint with cursor lag status | High |
+| #14 | Container image and stateful deployment example | Medium |
+| #15 | Lint and format checks in CI and branch protection docs | Medium |
 
 ## Notes before you submit
 
-- The form requires you to confirm that all information is accurate. Check that
-  `orinex-relay` has a license file and that `orinex-client` and `orinex-relay`
-  have open issues, and that the "Planned issues" answer matches those issues.
+- The form requires you to confirm that all information is accurate. The four
+  repos are public, none is a fork, all have a MIT license, and all have open
+  issues with acceptance criteria. If the issues change, update the "Planned
+  issues" answer and the complexity tables.
 - The terms prohibit low-quality, untested, or not-understood LLM-generated
   contributions. The console was built with an AI coding assistant under the
   owner's direction, so be ready to review and explain the code yourself.

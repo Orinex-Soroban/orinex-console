@@ -150,6 +150,10 @@ export function ActionForm({
   const [amount, setAmount] = useState("");
   const [deadline, setDeadline] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
+  const [createErrorField, setCreateErrorField] = useState<string | null>(
+    null,
+  );
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   const mountedRef = useRef(true);
   const clientRef = useRef<{
@@ -228,16 +232,28 @@ export function ActionForm({
       if (mountedRef.current) {
         setPhase(null);
         setPendingAction(null);
+        if (document.activeElement === document.body) {
+          headingRef.current?.focus();
+        }
       }
+    }
+  }
+
+  function failCreate(field: string | null, message: string): void {
+    setCreateError(message);
+    setCreateErrorField(field);
+    if (field !== null) {
+      document.getElementById(field)?.focus();
     }
   }
 
   function handleCreateSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     setCreateError(null);
+    setCreateErrorField(null);
 
     if (signer === null || address === null) {
-      setCreateError("Connect your wallet before you create a deal.");
+      failCreate(null, "Connect your wallet before you create a deal.");
       return;
     }
 
@@ -246,11 +262,11 @@ export function ActionForm({
     const arbiterValue = arbiter.trim();
 
     if (!StrKey.isValidEd25519PublicKey(payeeValue)) {
-      setCreateError("Payee must be a valid Stellar account address (G…).");
+      failCreate("create-payee", "Payee must be a valid Stellar account address (G…).");
       return;
     }
     if (!StrKey.isValidEd25519PublicKey(arbiterValue)) {
-      setCreateError("Arbiter must be a valid Stellar account address (G…).");
+      failCreate("create-arbiter", "Arbiter must be a valid Stellar account address (G…).");
       return;
     }
     if (
@@ -258,37 +274,39 @@ export function ActionForm({
       payeeValue === payer ||
       arbiterValue === payer
     ) {
-      setCreateError("Payer, payee, and arbiter must be three different addresses.");
+      failCreate("create-payee", "Payer, payee, and arbiter must be three different addresses.");
       return;
     }
 
     const amountValue = amount.trim();
     if (!/^\d+$/.test(amountValue)) {
-      setCreateError(
+      failCreate(
+        "create-amount",
         "Enter the amount as a whole number of base units greater than zero.",
       );
       return;
     }
     const amountBig = BigInt(amountValue);
     if (amountBig <= 0n) {
-      setCreateError(
+      failCreate(
+        "create-amount",
         "Enter the amount as a whole number of base units greater than zero.",
       );
       return;
     }
     if (amountBig > MAX_I128) {
-      setCreateError("That amount is too large for the contract.");
+      failCreate("create-amount", "That amount is too large for the contract.");
       return;
     }
 
     const deadlineDate = new Date(deadline);
     if (deadline.trim() === "" || Number.isNaN(deadlineDate.getTime())) {
-      setCreateError("Choose a deadline date and time.");
+      failCreate("create-deadline", "Choose a deadline date and time.");
       return;
     }
     const deadlineSeconds = Math.floor(deadlineDate.getTime() / 1000);
     if (deadlineSeconds <= Math.floor(Date.now() / 1000)) {
-      setCreateError("Choose a deadline in the future.");
+      failCreate("create-deadline", "Choose a deadline in the future.");
       return;
     }
 
@@ -638,14 +656,20 @@ export function ActionForm({
   }
 
   return (
-    <section className="card action-card" aria-labelledby="action-form-heading">
+    <section
+      className="card action-card"
+      aria-labelledby="action-form-heading"
+      aria-busy={busy}
+    >
       <div className="card-head">
         <div>
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
             Action desk
           </p>
-          <h2 id="action-form-heading">Send an action</h2>
+          <h2 id="action-form-heading" ref={headingRef} tabIndex={-1}>
+            Send an action
+          </h2>
         </div>
       </div>
 
@@ -692,7 +716,7 @@ export function ActionForm({
               }}
             />
           </div>
-          <ol className="tx-steps">
+          <ol className="tx-steps" aria-hidden="true">
             {PHASE_STEPS.map((step, index) => {
               const state =
                 index < phaseIndex ? "done" : index === phaseIndex ? "active" : "";
@@ -801,6 +825,8 @@ export function ActionForm({
                   placeholder="G…"
                   value={payee}
                   onChange={(event) => setPayee(event.target.value)}
+                  aria-invalid={createErrorField === "create-payee"}
+                  aria-describedby={createErrorField === "create-payee" ? "create-error" : undefined}
                 />
               </div>
               <div className="field field-full">
@@ -815,6 +841,8 @@ export function ActionForm({
                   placeholder="G…"
                   value={arbiter}
                   onChange={(event) => setArbiter(event.target.value)}
+                  aria-invalid={createErrorField === "create-arbiter"}
+                  aria-describedby={createErrorField === "create-arbiter" ? "create-error" : undefined}
                 />
               </div>
               <div className="field">
@@ -829,6 +857,8 @@ export function ActionForm({
                   placeholder="10000000"
                   value={amount}
                   onChange={(event) => setAmount(event.target.value)}
+                  aria-invalid={createErrorField === "create-amount"}
+                  aria-describedby={createErrorField === "create-amount" ? "create-error create-amount-hint" : "create-amount-hint"}
                 />
               </div>
               <div className="field">
@@ -841,6 +871,8 @@ export function ActionForm({
                   step={1}
                   value={deadline}
                   onChange={(event) => setDeadline(event.target.value)}
+                  aria-invalid={createErrorField === "create-deadline"}
+                  aria-describedby={createErrorField === "create-deadline" ? "create-error" : undefined}
                 />
               </div>
             </div>
@@ -858,13 +890,13 @@ export function ActionForm({
               )}
             </div>
 
-            <p className="form-hint">
+            <p className="form-hint" id="create-amount-hint">
               Enter the amount as a whole number in the escrowed token's smallest
               unit. The contract does not use decimals.
             </p>
 
             {createError !== null && (
-              <p className="alert alert-error" role="alert">
+              <p className="alert alert-error" role="alert" id="create-error">
                 <AlertIcon />
                 <span>{createError}</span>
               </p>

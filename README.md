@@ -82,6 +82,10 @@ signature, submitting, and confirming. On success the console shows the
 transaction hash returned by the network; on failure it shows a readable
 message.
 
+New to the escrow? Follow the [payer](docs/guides/payer.md),
+[payee](docs/guides/payee.md) or [arbiter](docs/guides/arbiter.md) walkthrough, or
+start with the [overview](docs/guides/README.md).
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local` and edit it. Vite exposes variables with the
